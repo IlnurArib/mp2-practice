@@ -180,11 +180,31 @@ TEST(TDynamicMatrix, can_multiply_matrixes_with_equal_size)
 	}
 	EXPECT_EQ(m1 * m2, exp);
 }
+
 TEST(TDynamicMatrix, cant_multiply_matrixes_with_not_equal_size)
 {
 	TDynamicMatrix<int> m1(3);
 	TDynamicMatrix<int> m2(4);
 	ASSERT_ANY_THROW(m1 * m2);
 }
+TEST(TDynamicMatrix, can_multiply_matrix_by_vector_with_equal_size)
+{
+	TDynamicMatrix<int> m1(3);
+	TDynamicVector<int> v(3), res(3);
+	for (int i = 0; i < m1.size(); i++) {
+		for (int j = i; j < m1.size(); j++) {
+			m1[i][j - i] = 3;
 
+		}
+		v[i] = 1;
+		res[i] = 3 * (m1.size() - i);
+	}
+	EXPECT_EQ(m1 * v, res);
+}
+TEST(TDynamicMatrix, cant_multiply_matrix_by_vector_with_not_equal_size)
+{
+	TDynamicMatrix<int> m1(3);
+	TDynamicMatrix<int> v(4);
+	ASSERT_ANY_THROW(m1 * v);
+}
 
